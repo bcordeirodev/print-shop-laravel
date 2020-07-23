@@ -1,0 +1,46 @@
+// Body
+$body-bg: #f8fafc;
+
+// Typography
+$font-family-sans-serif: 'Nunito', sans-serif;
+$font-size-base: 0.9rem;
+$line-height-base: 1.6;
+
+// Colors
+$blue: #3490dc;
+$indigo: #6574cd;
+$purple: #9561e2;
+$pink: #f66d9b;
+$red: #e3342f;
+$orange: #f6993f;
+$yellow: #ffed4a;
+$green: #38c172;
+$teal: #4dc0b5;
+$cyan: #6cb2eb;
+
+/*
+ * Variáveis
+ */
+$profileImageMaxDimension: 200px;
+$color-success: #1e4176;
+$color-danger: #eb4747;
+$color-warning: #FDD01C;
+$color-primary: #0AA699;
+$color-default: #D1DADE;
+$color-inverse: #1F3853;
+$default-colors: (success: $color-success, primary: $color-primary, danger: $color-danger, warning: $color-warning, inverse: $color-inverse, default: $color-default, transparent: transparent);
+
+$white: #fff;
+$gold-color: #af923a;
+$menu-color: #131515;
+
+$gray0: #F1F1F1;
+$gray1: #9E9E9E;
+$gray2: #EDEDED;
+$gray3: #6E778C;
+$gray4: #282E3B;
+$gray6: #5C5C5C;
+$accent-color:blue;
+$brand-color: $gold-color;
+
+$header-height: 60px;

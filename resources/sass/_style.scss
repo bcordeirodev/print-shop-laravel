@@ -1,0 +1,410 @@
+html, body{
+	position: relative;
+	@include size(100%);
+	padding: 0;
+	margin: 0;
+}
+
+body{
+	background-position: center !important;
+	background-size: cover !important;
+	background-repeat: no-repeat !important;
+	background-attachment: fixed !important;
+	background-color: $menu-color !important;
+}
+
+/*.page-container{
+	min-height: 100%;
+
+	> *{
+		min-height: 100%;
+	}
+}*/
+
+.btn-out{
+	margin-left: 20px;
+	margin-top: 15px;
+
+	i {
+		vertical-align: middle;
+		font-size: 14px;
+	}
+}
+
+.dropzone{
+	min-height: 100px;
+	@include border-radius(0px);
+	background: rgba(0,0,0,0.10);
+	position: relative;
+
+	&.dz-clickable{
+		cursor: pointer;
+	}
+
+	&.height-70{
+		min-height: 70px;
+	}
+
+	&.dz-drag-hover{
+		border: 3px dashed #ccc;
+	}
+
+	.dz-message{
+		opacity: 1;
+		-ms-filter: none;
+		filter: none;
+		-webkit-transition: opacity 0.3s ease-in-out;
+		-moz-transition: opacity 0.3s ease-in-out;
+		-o-transition: opacity 0.3s ease-in-out;
+		-ms-transition: opacity 0.3s ease-in-out;
+		transition: opacity 0.3s ease-in-out;
+
+		> span{
+			@include position(absolute, 0px 0px 0px 0px);
+			display: inline-block;
+			text-align: center;
+			margin: auto;
+			height: 55%;
+
+			.mdi{
+				font-size: 35px;
+				vertical-align: middle;
+				margin-right: 5px;
+
+				& + span{
+					display: inline-block;
+
+					*{
+						display: block;
+					}
+				}
+			}
+		}
+	}
+
+	&.alert-error{
+		.dz-message{
+			> span{
+				height: 40px;
+
+				.fa{
+					vertical-align: text-bottom;
+				}
+			}
+		}
+	}
+
+	.dz-preview{
+		padding: 23px;
+
+		.dz-details{
+			position: relative;
+
+			> *{
+				margin-left: $profileImageMaxDimension + 10;
+			}
+			img{
+				margin-left: 0;
+				@include position(absolute, 0px 0 0 0px);
+			}
+			.dz-filename{
+				padding-top: 10px;
+				font-size: 18px;
+			}
+			.dz-size{
+				font-size: 13px;
+			}
+		}
+		.dz-progress{
+			display: none;
+		}
+		.dz-success-mark{
+			display: none;
+		}
+		.dz-error-mark{
+			display: none;
+		}
+		.dz-error-message{
+			display: none;
+		}
+	}
+
+	.upload-success{
+		@include position(absolute, 0px 0 0px $profileImageMaxDimension + 100px);
+		margin: auto;
+		@include size(56px);
+	}
+}
+
+.dropzone-custom{
+	min-height: $profileImageMaxDimension;
+	@include border-radius(0px);
+	background: rgba(0,0,0,0.10);
+	position: relative;
+	min-height: 80px;
+
+	&.dz-clickable{
+		cursor: pointer;
+	}
+
+	&.height-47{
+		min-height: 47px;
+	}
+
+	&.height-70{
+		min-height: 70px;
+	}
+
+	&.height-80{
+		min-height: 80px;
+	}
+
+	&.dz-drag-hover{
+		border: 3px dashed #ccc;
+	}
+
+	.dz-message{
+		opacity: 1;
+		-ms-filter: none;
+		filter: none;
+		-webkit-transition: opacity 0.3s ease-in-out;
+		-moz-transition: opacity 0.3s ease-in-out;
+		-o-transition: opacity 0.3s ease-in-out;
+		-ms-transition: opacity 0.3s ease-in-out;
+		transition: opacity 0.3s ease-in-out;
+
+		> span{
+			@include position(absolute, 0px 0px 0px 0px);
+			display: inline-block;
+			text-align: center;
+			margin: auto;
+			height: 70%;
+
+			.mdi{
+				font-size: 35px;
+				vertical-align: middle;
+				margin-right: 5px;
+
+				& + span{
+					display: inline-block;
+
+					*{
+						display: block;
+					}
+				}
+			}
+		}
+	}
+
+	&.alert-error{
+		.dz-message{
+			> span{
+				height: 40px;
+
+				.fa{
+					vertical-align: text-bottom;
+				}
+			}
+		}
+	}
+
+	.dz-preview{
+		/*padding: 23px;*/
+
+		.dz-details{
+			position: relative;
+
+			> *{
+				margin-left: $profileImageMaxDimension + 10;
+			}
+			img{
+				margin-left: 0;
+				@include position(absolute, 0px 0 0 0px);
+			}
+			.dz-filename{
+				padding-top: 10px;
+				font-size: 18px;
+			}
+			.dz-size{
+				font-size: 13px;
+			}
+		}
+		.dz-progress{
+			display: none;
+		}
+		.dz-success-mark{
+			display: none;
+		}
+		.dz-error-mark{
+			display: none;
+		}
+		.dz-error-message{
+			display: none;
+		}
+	}
+
+	.upload-success{
+		@include position(absolute, 0px 0 0px $profileImageMaxDimension + 100px);
+		margin: auto;
+		@include size(56px);
+	}
+}
+
+.table{
+	tbody > tr > td{
+		vertical-align: middle !important;
+	}
+	.js-span{
+		cursor: pointer;
+		display: block;
+	}
+
+	th{
+		.btn-group{
+			text-transform: none;
+		}
+	}
+}
+
+.page-title{
+	.pull-right,
+	.text-right,
+	.col-md-4{
+		.mdi{
+			font-size: 14px !important;
+			position: static !important;
+			float: none !important;
+			margin-right: 5px !important;
+		}
+	}
+	.popover{
+		h3{
+			position: static;
+			top: initial;
+			display: block;
+		}
+
+		.popover-content{
+			font-weight: normal;
+			letter-spacing: normal;
+			color: #6F7B8A;
+		}
+	}
+}
+
+.tooltip{
+	font-family: Arial !important;
+	font-weight: normal !important;
+	letter-spacing: normal !important;
+	text-transform: initial;
+}
+
+.tab-content{
+	overflow: initial !important;
+}
+
+.error-control{
+	position: relative;
+	/*z-index: 1;*/
+
+	.select2-container .select2-choice{
+		border-color: #F35958;
+	}
+
+	input, textarea{
+		border-color: #F35958 !important;
+	}
+}
+
+.small-switch{
+	.ios-switch{
+		height: 45px * .5 !important;
+		width: 75px * .5 !important;
+
+		.handle{
+			height: 41px * .45 !important;
+			width: 41px * .45 !important;
+		}
+
+		&.on{
+			.handle{
+				@include transform(translate3d(15px, 0px, 0px));
+			}
+		}
+	}
+}
+
+.cbp_tmtimeline{
+	&::before{
+		bottom: 10px;
+	}
+	&::after{
+		content: ' ';
+		background-color: shade($white, 1%);
+		@include size(25);
+		border-radius: 50%;
+		@include position(absolute, 0 0 0px 20%);
+		margin-left: -17px;
+	}
+}
+
+.tools{
+	.btn{
+		height: auto !important;
+	}
+}
+
+.multi-actions{
+	td{
+		cursor: pointer;
+	}
+}
+
+.iconplaceholder{
+	position: relative;
+
+	.mdi{
+		@include position(absolute, 0px 0px 0px 0px);
+		@include size(10px);
+		margin: auto;
+	}
+}
+
+.bg-f2f2f0{
+	background-color: #f2f2f0;
+}
+
+.width-65-percent{
+	width: 65% !important;
+}
+.width-50-percent{
+	width: 50% !important;
+}
+
+.width-100-percent{
+	width: 100% !important;
+}
+
+.fullwidth{
+	width: 100%;
+}
+
+.overflow-scroll{
+	overflow: scroll;
+}
+
+.font-size-250{
+	font-size:250px;
+}
+
+height-100-percent{
+	height: 100%;
+}
+
+.grid-title h4{
+	width: auto;
+	white-space: normal;
+	overflow: auto;
+	margin-bottom: 0
+}
+

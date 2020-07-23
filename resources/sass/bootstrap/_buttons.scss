@@ -1,0 +1,356 @@
+// stylelint-disable selector-no-qualifying-type
+
+//
+// Base styles
+//
+
+.btn {
+  display: inline-block;
+  font-weight: $btn-font-weight;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+  letter-spacing: normal;
+  border: $btn-border-width solid transparent;
+  @include button-size($btn-padding-y, $btn-padding-x, $font-size-base, $btn-line-height, $btn-border-radius);
+  @include transition($btn-transition);
+
+  // Share hover and focus styles
+  @include hover-focus {
+    text-decoration: none;
+  }
+
+  &:focus,
+  &.focus {
+    outline: 0;
+    /*box-shadow: $btn-focus-box-shadow;*/
+  }
+
+  // Disabled comes first so active can properly restyle
+  &.disabled,
+  &:disabled {
+    opacity: $btn-disabled-opacity;
+    @include box-shadow(none);
+  }
+
+  // Opinionated: add "hand" cursor to non-disabled .btn elements
+  &:not(:disabled):not(.disabled) {
+    cursor: pointer;
+  }
+
+  &:not(:disabled):not(.disabled):active,
+  &:not(:disabled):not(.disabled).active {
+    background-image: none;
+    @include box-shadow($btn-active-box-shadow);
+
+    &:focus {
+      @include box-shadow($btn-focus-box-shadow, $btn-active-box-shadow);
+    }
+  }
+}
+
+// Future-proof disabling of clicks on `<a>` elements
+a.btn.disabled,
+fieldset:disabled a.btn {
+  pointer-events: none;
+}
+
+
+//
+// Alternate buttons
+//
+
+@each $color, $value in $theme-colors {
+  .btn-#{$color} {
+    @include button-variant($value, $value);
+  }
+}
+
+@each $color, $value in $theme-colors {
+  .btn-outline-#{$color} {
+    @include button-outline-variant($value);
+  }
+}
+
+
+//
+// Link buttons
+//
+
+// Make a button look and behave like a link
+.btn-link {
+  font-weight: $font-weight-normal;
+  color: $link-color;
+  background-color: transparent;
+
+  @include hover {
+    color: $link-hover-color;
+    text-decoration: $link-hover-decoration;
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  &:focus,
+  &.focus {
+    text-decoration: $link-hover-decoration;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  &:disabled,
+  &.disabled {
+    color: $btn-link-disabled-color;
+  }
+
+  // No need for an active state here
+}
+
+
+//
+// Button Sizes
+//
+
+.btn-lg {
+  @include button-size($btn-padding-y-lg, $btn-padding-x-lg, $font-size-lg, $btn-line-height-lg, $btn-border-radius-lg);
+}
+
+.btn-sm {
+  @include button-size($btn-padding-y-sm, $btn-padding-x-sm, $font-size-sm, $btn-line-height-sm, $btn-border-radius-sm);
+}
+
+
+//
+// Block button
+//
+
+.btn-block {
+  display: block;
+  width: 100%;
+
+  // Vertically space out multiple block buttons
+  + .btn-block {
+    margin-top: $btn-block-spacing-y;
+  }
+}
+
+// Specificity overrides
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+  &.btn-block {
+    width: 100%;
+  }
+}
+
+/* Inclusões */
+
+.btn {
+    display: inline-block;
+    *display: inline;
+    padding: 9px 12px;
+	padding-top:7px ;
+    margin-bottom: 0;
+    *margin-left: .3em;
+    font-size: 14px;
+    line-height: 20px;
+    color: #5e5e5e;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    background-color: #d1dade;
+    *border: 0;
+    -webkit-border-radius: 1px;
+    -webkit-border-radius: 1px;
+    -webkit-border-radius: 1px;
+	background-image:none !important;
+	border: none;
+	text-shadow: none;
+	box-shadow:none;
+    transition: all 0.12s linear 0s !important;
+	font: 14px/20px "Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+
+.btn:focus{
+	outline:none;
+}
+
+.btn:hover, .btn:focus, .btn:active, .btn.active, .btn.disabled, .btn[disabled] {
+    background-color: darken($white, 1);
+    *background-color: darken($white, 1);
+}
+.btn-cons{
+	margin-right: 5px;
+	min-width: 120px;
+	margin-bottom: 8px;
+}
+
+.btn-social{
+   font-size: 20px;
+   margin: 10px;
+}
+
+.btn-social:hover, .btn-social:focus, .btn-social:active, .btn-social.active, .btn-social.disabled, .btn-social[disabled] {
+	color:#2d8ebf;
+	text-decoration:none;
+}
+.btn-primary{
+	color: $white;
+    background-color: $primary;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active, .btn-primary.active, .btn-primary.disabled, .btn-primary[disabled] {
+    background-color: darken($primary, 5);
+    *background-color: darken($primary, 5);
+}
+
+.btn-default{
+	color: #5e5e5e;
+    background-color: $white;
+	border:1px solid darken($white, 10);
+}
+.btn-default:hover, .btn-default:focus, .btn-default:active, .btn-default.active, .btn-default.disabled, .btn-default[disabled] {
+	color: #5e5e5e;
+    background-color: darken($white, 2);
+    background-color: darken($white, 2);
+	border:1px solid darken($white, 14);
+}
+.btn-success{
+	color: $white !important;
+    background-color: $success;
+}
+.btn-success:hover, .btn-success:focus, .btn-success:active, .btn-success.active, .btn-success.disabled, .btn-success[disabled] {
+    background-color: darken($success, 5);
+    *background-color: darken($success, 5);
+}
+.btn-info{
+	color: $white;
+    background-color: $info;
+}
+.btn-info:hover, .btn-info:focus, .btn-info:active, .btn-info.active, .btn-info.disabled, .btn-info[disabled] {
+    background-color: darken($info, 5);
+    *background-color: darken($info, 5);
+}
+.btn-warning{
+	color: $white;
+    background-color: $warning;
+}
+.btn-warning:hover, .btn-warning:focus, .btn-warning:active, .btn-warning.active, .btn-warning.disabled, .btn-warning[disabled] {
+	color : $white !important;
+    background-color: darken($warning, 3);
+    *background-color: darken($warning, 3);
+}
+
+.btn-gold{
+	color: $white;
+    background-color: $gold;
+}
+.btn-gold:hover, .btn-gold:focus, .btn-gold:active, .btn-gold.active, .btn-gold.disabled, .btn-gold[disabled] {
+    background-color: darken($gold, 3);
+    *background-color: darken($gold, 3);
+	color: #fff;
+}
+
+.btn-danger{
+	color: $white;
+    background-color: $danger;
+}
+.btn-danger:hover, .btn-danger:focus, .btn-danger:active, .btn-danger.active, .btn-danger.disabled, .btn-danger[disabled] {
+    background-color: darken($danger, 3);
+    *background-color: darken($danger, 3);
+}
+
+.btn-danger-dark{
+	color: $white;
+    background-color: darken($danger, 7);
+}
+.btn-danger-dark:hover, .btn-danger-dark:focus, .btn-danger-dark:active, .btn-danger-dark.active, .btn-danger-dark.disabled, .btn-danger-dark[disabled] {
+    background-color: darken($danger, 10);
+    *background-color: darken($danger, 10);
+	color: $white;
+}
+.btn-dark{
+	color: $white;
+    background-color: $dark;
+}
+.btn-dark:hover, .btn-dark:focus, .btn-dark:active, .btn-dark.active, .btn-dark.disabled, .btn-dark[disabled] {
+    background-color: lighten($dark, 5);
+    *background-color: lighten($dark, 5);
+	color: $white;
+}
+.btn-white{
+	color: #5e5e5e;
+    background-color: $white;
+	border:1px solid darken($white, 10);
+}
+.btn-white:hover, .btn-white:focus, .btn-white:active, .btn-white.active, .btn-white.disabled, .btn-white[disabled] {
+	color: #5e5e5e;
+    background-color: darken($white, 2);
+    background-color: darken($white, 2);
+	border:1px solid darken($white, 14);
+}
+.btn-link{
+	color: #5e5e5e;
+    background-color: transparent;
+	border:none;
+}
+.btn-large {
+    padding: 11px 19px;
+    font-size: 16px;
+    -webkit-border-radius: 1.5px;
+    -moz-border-radius: 1.5px;
+    border-radius: 1.5px;
+}
+
+.btn-link:hover, .btn-link:focus, .btn-link:active, .btn-link.active, .btn-link.disabled, .btn-link[disabled] {
+    background-color: transparent;
+    *background-color: transparent;
+}
+.btn-large [class^="icon-"], .btn-large [class*=" icon-"] {
+    margin-top: 4px;
+}
+.btn-small {
+    padding:1.5px 12px;
+    font-size: 12.9px;
+    -webkit-border-radius: 0px;
+    -moz-border-radius: 0px;
+    border-radius: 0px;
+}
+.btn-small [class^="icon-"], .btn-small [class*=" icon-"] {
+    margin-top: 0;
+}
+.btn-mini [class^="icon-"], .btn-mini [class*=" icon-"] {
+    margin-top: -1px;
+}
+.btn-mini {
+    padding:2px 9px;
+    font-size: 10.5px;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    border-radius: 3px;
+}
+
+.btn-block + .btn-block {
+	margin-top: 8px;
+}
+.btn .caret{
+	margin-left: 3px;
+}
+.btn .caret.single{
+	margin-left: 0px;
+}
+
+.btn-warning:focus,
+.btn-warning.focus,
+.btn-danger:focus,
+.btn-danger.focus,
+.btn-secondary:focus,
+.btn-secondary.focus,
+.btn-info:focus,
+.btn-info.focus,
+.btn-primary:focus,
+.btn-primary.focus,
+.btn-success:focus,
+.btn-success.focus{
+	box-shadow: none !important;
+}
