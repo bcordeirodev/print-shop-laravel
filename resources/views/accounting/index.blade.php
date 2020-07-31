@@ -21,7 +21,7 @@
             </div>
             <div class="col-md-3" id="valor-a-declarar"></div>
             <div class="col-md-3">
-                <a class='btn btn-success pull-right js-declare-demands'>Declarar pepdidos</a>
+                <a class='btn btn-success pull-right js-declare-demands'>Declarar pedidos</a>
             </div>
         </div>
     </div>

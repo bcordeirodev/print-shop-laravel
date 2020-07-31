@@ -599,7 +599,7 @@ class PedidoController extends Controller
                 'm.id as material_id',
                 'p.data_solicitacao as data_solicitacao',
                 'pm.id as pedido_material_id',
-                'pm.file_id as arquivo_id',
+                'pm.file_material_id as arquivo_id',
                 'm.nome as material',
                 'pm.imprimindo as imprimindo',
                 'pm.quantidade as quantidade',

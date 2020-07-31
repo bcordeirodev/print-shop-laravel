@@ -10,4 +10,5 @@ require('./main');
 require('./dashboard');
 require('./request');
 require('./graphic');
+require('./accounting');
 require('./financial');

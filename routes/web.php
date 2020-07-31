@@ -1,8 +1,5 @@
 <?php
 
-
-use App\Models\User;
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -77,7 +74,7 @@ Route::group(['middleware' => ['auth']], function()
 
     Route::prefix('contabilidade')->group(function ()
     {
-        Route::get('/', 'ContabilidadeController@index')->name('contabilidade.index');
+        Route::get('/', 'ContabilidadeController@index')->name('contabilidade');
         Route::get('/avaliar/{id}', 'ContabilidadeController@approve')->name('contabilidade.avaliar');
         Route::get('/listar-pendentes', 'ContabilidadeController@listarPendentes')->name('contabilidade.listarPendentes');
         Route::post('/declarar', 'ContabilidadeController@declarar')->name('contabilidade.declarar');
@@ -86,5 +83,3 @@ Route::group(['middleware' => ['auth']], function()
     Route::get('/', function(){
     });
 });
-
-

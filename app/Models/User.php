@@ -155,6 +155,10 @@ class User extends Authenticatable
             foreach($materials as $material)
                 $return[] = $material->material_id;
         }
+        else
+        {
+            $materials = \DB::table('usuarios_materials')->get();
+        }
 
         return $return;
     }
@@ -238,9 +242,13 @@ class User extends Authenticatable
                 $url = route('pedido.entradaExpedicao');
                 break;
             case "contabilidade" :
+                $url = route('contabilidade.index');
                 break;
             case "callcenter" :
                 $url = route('pedido.pendentes');
+                break;
+            case "financeiro" :
+                $url = route('financeiro.index');
                 break;
             default :
                 break;

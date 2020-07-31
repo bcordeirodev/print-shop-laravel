@@ -137,7 +137,7 @@ class ContabilidadeController extends Controller
             )
             ->whereNotIn('p.situacao_id', array($situation->id, $situation1->id))
             ->where('p.tipo', Pedido::TIPO_MATERIAL)
-            ->where('p.data_declaracao_tse', '<>', null);
+            ->where('p.data_declaracao_tse', '=', null);
 
         if(isset($search['value']) && !empty($search['value']))
         {

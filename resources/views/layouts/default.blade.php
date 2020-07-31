@@ -40,9 +40,6 @@
         <!-- Aplicação -->
         <script src="{{ asset('js/app.js') }}" type="text/javascript"></script>
 
-        <!--rEMOVER-->
-        <script src="{{ asset('js/accounting.js') }}" type="text/javascript"></script>
-
         <!-- Noticações -->
         <script src="{{ asset('plugins/notify/js/Notify.js') }}" type="text/javascript"></script>
 
